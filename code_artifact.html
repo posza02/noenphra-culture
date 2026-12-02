@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ศูนย์วัฒนธรรมเทศบาลเมืองเนินพระ - นิทรรศการเสมือนจริง</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Sarabun & Noto Serif Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@400;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'noenphra-blue': '#1e4682',
+            'noenphra-dark': '#14315c',
+            'thai-gold': '#c59b27',
+            'thai-gold-light': '#e6c35c',
+            'thai-cream': '#fcf9f2',
+          },
+          fontFamily: {
+            sans: ['Sarabun', 'sans-serif'],
+            serif: ['Noto Serif Thai', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* พื้นหลังลายไทย (ลายประจำยามและลายกนกโทนครีม-ทองจางๆ) */
+    body {
+      background-color: #fbf7ee;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c59b27' stroke-opacity='0.14' stroke-width='1.2'%3E%3C!-- ลายประจำยามกลาง --%3E%3Cpath d='M60 22 L76 44 L98 60 L76 76 L60 98 L44 76 L22 60 L44 44 Z'/%3E%3Cpath d='M60 32 L70 50 L88 60 L70 70 L60 88 L50 70 L32 60 L50 50 Z'/%3E%3Ccircle cx='60' cy='60' r='7'/%3E%3Ccircle cx='60' cy='60' r='2.5' fill='%23c59b27' fill-opacity='0.18'/%3E%3C!-- ลายกนก 4 ทิศ --%3E%3Cpath d='M60 22 C54 12, 66 12, 60 2'/%3E%3Cpath d='M60 98 C54 108, 66 108, 60 118'/%3E%3Cpath d='M22 60 C12 54, 12 66, 2 60'/%3E%3Cpath d='M98 60 C108 54, 108 66, 118 60'/%3E%3C!-- ลายมุม --%3E%3Cpath d='M0 0 L24 0 L0 24 Z'/%3E%3Cpath d='M120 0 L96 0 L120 24 Z'/%3E%3Cpath d='M0 120 L24 120 L0 96 Z'/%3E%3Cpath d='M120 120 L96 120 L120 96 Z'/%3E%3Ccircle cx='0' cy='0' r='12'/%3E%3Ccircle cx='120' cy='0' r='12'/%3E%3Ccircle cx='0' cy='120' r='12'/%3E%3Ccircle cx='120' cy='120' r='12'/%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+
+    /* ลายไทยจางๆ สำหรับ Header สีน้ำเงิน */
+    .header-thai-pattern {
+      background-color: #1e4682;
+      background-image: 
+        linear-gradient(to right, rgba(20, 49, 92, 0.92), rgba(30, 70, 130, 0.85), rgba(20, 49, 92, 0.92)),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f5d061' stroke-opacity='0.18' stroke-width='1.2'%3E%3Cpath d='M40 10 L52 28 L70 40 L52 52 L40 70 L28 52 L10 40 L28 28 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M0 40 Q20 20 40 0 M40 80 Q60 60 80 40 M0 40 Q20 60 40 80 M40 0 Q60 20 80 40'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* กรอบรูปหลุยส์ / กรอบลายไทยสีทองสำหรับภาพวัตถุจัดแสดง */
+    .thai-gold-frame {
+      position: relative;
+      padding: 6px;
+      background: linear-gradient(135deg, #4b2e16 0%, #2d1a0b 50%, #4b2e16 100%);
+      border: 2px solid #d4af37;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.7), 0 4px 10px rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+    }
+
+    .thai-gold-frame-inner {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #2d1a0b;
+    }
+
+    /* เอฟเฟกต์การ์ดเมื่อโฮเวอร์ */
+    .artifact-card {
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .artifact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(30, 70, 130, 0.16), 0 0 0 2px #d4af37;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5efe2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c59b27;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1e4682;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ==================== ส่วนหัว (HEADER) ==================== -->
+  <header class="header-thai-pattern text-white shadow-lg border-b-4 border-thai-gold sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 sm:gap-5">
+        <!-- ปุ่มเปิดเมนูบนมือถือ -->
+        <button id="mobile-menu-btn" onclick="toggleMobileSidebar()" class="lg:hidden p-2.5 rounded-lg bg-noenphra-dark/80 border border-thai-gold/60 text-thai-gold-light hover:bg-thai-gold hover:text-noenphra-dark transition" aria-label="เปิดเมนู">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+
+        <!-- โลโก้เทศบาลเมืองเนินพระ (ใช้ไฟล์รูปภาพที่แนบมา) -->
+        <div class="shrink-0 drop-shadow-md cursor-pointer" onclick="navigateTo('home')" title="กลับสู่หน้าแรก">
+          <img 
+            src="logo.png" 
+            alt="โลโก้เทศบาลเมืองเนินพระ จังหวัดระยอง" 
+            onerror="this.onerror=null; this.src='https://placehold.co/120x120/1e4682/f5d061?text=เนินพระ';"
+            class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-contain bg-white/95 p-0.5 border-2 border-thai-gold-light shadow-md"
+          />
+        </div>
+
+        <!-- ชื่อศูนย์วัฒนธรรมและคำบรรยายย่อย -->
+        <div>
+          <h1 class="font-serif text-lg sm:text-2xl md:text-3xl font-bold tracking-wide text-white drop-shadow">
+            ศูนย์วัฒนธรรมเทศบาลเมืองเนินพระ
+          </h1>
+          <p class="text-xs sm:text-sm text-amber-200/95 font-light mt-0.5">
+            นิทรรศการรวบรวมศิลปะ วัฒนธรรม และภูมิปัญญาท้องถิ่นเสมือนจริง
+          </p>
+        </div>
+      </div>
+
+      <!-- ป้ายแสดงจังหวัดด้านขวา (เฉพาะหน้าจอใหญ่) -->
+      <div class="hidden md:flex items-center gap-2 bg-noenphra-dark/70 border border-thai-gold/50 px-3.5 py-1.5 rounded-full text-xs text-amber-100">
+        <i class="fa-solid fa-landmark text-thai-gold-light"></i>
+        <span>มรดกภูมิปัญญาชาวระยอง</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== โครงสร้างหลัก (SIDEBAR + CONTENT) ==================== -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-6 relative">
+
+    <!-- ฉากหลังมืดสำหรับเมนูมือถือ -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+
+    <!-- ==================== แถบเมนูด้านข้าง (SIDEBAR NAVIGATION) ==================== -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 lg:w-64 shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col">
+      <div class="bg-white/95 backdrop-blur-md rounded-none lg:rounded-2xl shadow-xl border-2 border-thai-gold overflow-hidden h-full lg:h-auto lg:sticky lg:top-28">
+        <!-- หัวข้อเมนูพร้อมลวดลายไทย -->
+        <div class="bg-gradient-to-r from-noenphra-blue via-noenphra-dark to-noenphra-blue px-4 py-3.5 border-b-2 border-thai-gold flex items-center justify-between">
+          <div class="flex items-center gap-2.5 text-white">
+            <i class="fa-solid fa-dharmachakra text-thai-gold-light text-lg"></i>
+            <span class="font-serif font-semibold text-base tracking-wide">เมนูหลักนิทรรศการ</span>
+          </div>
+          <button onclick="toggleMobileSidebar()" class="lg:hidden text-amber-200 hover:text-white">
+            <i class="fa-solid fa-xmark text-xl"></i>
+          </button>
+        </div>
+
+        <!-- ลวดลายคั่นสีทอง -->
+        <div class="h-1.5 bg-gradient-to-r from-amber-300 via-thai-gold to-amber-300"></div>
+
+        <!-- รายการเมนู 4 เมนูหลัก -->
+        <nav class="p-3 space-y-2" aria-label="เมนูหลัก">
+          <button onclick="navigateTo('home')" id="nav-home" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left font-medium transition-all duration-200 bg-noenphra-blue text-white shadow-md border border-thai-gold">
+            <span class="w-8 h-8 rounded-lg bg-thai-gold/20 flex items-center justify-center text-thai-gold-light shrink-0">
+              <i class="fa-solid fa-house-chimney"></i>
+            </span>
+            <div>
+              <div class="text-sm font-semibold">หน้าแรก</div>
+              <div class="text-[11px] opacity-80">คลังภูมิปัญญาและเครื่องใช้</div>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('traditions')" id="nav-traditions" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left font-medium transition-all duration-200 text-slate-700 hover:bg-amber-50 hover:text-noenphra-blue border border-transparent hover:border-thai-gold/50">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center text-thai-gold shrink-0">
+              <i class="fa-solid fa-gopuram"></i>
+            </span>
+            <div>
+              <div class="text-sm font-semibold">ประเพณีและวัฒนธรรม</div>
+              <div class="text-[11px] text-slate-500">วิถีชีวิตและงานบุญท้องถิ่น</div>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('gallery')" id="nav-gallery" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left font-medium transition-all duration-200 text-slate-700 hover:bg-amber-50 hover:text-noenphra-blue border border-transparent hover:border-thai-gold/50">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center text-thai-gold shrink-0">
+              <i class="fa-solid fa-images"></i>
+            </span>
+            <div>
+              <div class="text-sm font-semibold">ภาพกิจกรรม</div>
+              <div class="text-[11px] text-slate-500">โครงการสืบสานวัฒนธรรม</div>
+            </div>
+          </button>
+
+          <button onclick="navigateTo('about')" id="nav-about" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left font-medium transition-all duration-200 text-slate-700 hover:bg-amber-50 hover:text-noenphra-blue border border-transparent hover:border-thai-gold/50">
+            <span class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center text-thai-gold shrink-0">
+              <i class="fa-solid fa-circle-info"></i>
+            </span>
+            <div>
+              <div class="text-sm font-semibold">เกี่ยวกับฉัน</div>
+              <div class="text-[11px] text-slate-500">ประวัติและข้อมูลติดต่อศูนย์ฯ</div>
+            </div>
+          </button>
+        </nav>
+
+        <!-- กล่องข้อมูลเสริมด้านล่าง Sidebar -->
+        <div class="m-3 p-3.5 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50/70 border border-thai-gold/50 text-xs text-slate-600">
+          <div class="flex items-center gap-2 font-serif font-bold text-noenphra-blue mb-1.5">
+            <i class="fa-solid fa-clock text-thai-gold"></i>
+            <span>เวลาเปิดให้บริการ</span>
+          </div>
+          <p class="leading-relaxed">วันจันทร์ - วันศุกร์<br>เวลา 08.30 - 16.30 น.<br><span class="text-amber-700 font-medium">(เข้าชมนิทรรศการฟรี)</span></p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== พื้นที่แสดงเนื้อหาหลัก (MAIN CONTENT) ==================== -->
+    <main class="flex-1 min-w-0">
+
+      <!-- ==================== หน้า 1: หน้าแรก (คลังภูมิปัญญาท้องถิ่น) ==================== -->
+      <section id="page-home" class="page-section animate-fade-in">
+        <!-- แถบหัวข้อและช่องค้นหา -->
+        <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-4 sm:p-5 mb-6 shadow-sm border border-thai-gold/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-6 bg-thai-gold rounded-full"></span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-noenphra-blue">คลังสิ่งของเครื่องใช้และภูมิปัญญาท้องถิ่น</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 pl-4">คลิกที่กรอบวัตถุจัดแสดงเพื่อศึกษาประวัติความเป็นมาและภูมิปัญญาการสร้างสรรค์</p>
+          </div>
+
+          <!-- ช่องค้นหาและตัวกรอง -->
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 sm:w-56">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+              <input type="text" id="search-input" oninput="filterArtifacts()" placeholder="ค้นหาชื่อสิ่งของ..." class="w-full pl-9 pr-3 py-2 text-sm bg-thai-cream border border-thai-gold/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-noenphra-blue" />
+            </div>
+          </div>
+        </div>
+
+        <!-- กริดแสดงการ์ดวัตถุจัดแสดง (3 คอลัมน์เหมือนในภาพต้นแบบ) -->
+        <div id="artifacts-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+          <!-- การ์ดจะถูกสร้างด้วย JavaScript -->
+        </div>
+
+        <!-- กรณีค้นหาไม่พบ -->
+        <div id="no-results" class="hidden bg-white/90 rounded-2xl p-10 text-center border border-thai-gold/50">
+          <i class="fa-solid fa-box-open text-4xl text-thai-gold mb-3"></i>
+          <p class="text-slate-600 font-medium">ไม่พบรายการวัตถุจัดแสดงที่ค้นหา</p>
+          <button onclick="resetSearch()" class="mt-3 px-4 py-1.5 bg-noenphra-blue text-white text-sm rounded-lg hover:bg-noenphra-dark transition">แสดงทั้งหมด</button>
+        </div>
+      </section>
+
+      <!-- ==================== หน้า 2: ประเพณีและวัฒนธรรม ==================== -->
+      <section id="page-traditions" class="page-section hidden animate-fade-in">
+        <div class="bg-white/95 backdrop-blur-xs rounded-2xl p-5 sm:p-7 shadow-md border-2 border-thai-gold/70 mb-6">
+          <div class="flex items-center gap-3 border-b border-thai-gold/40 pb-4 mb-6">
+            <div class="w-12 h-12 rounded-xl bg-noenphra-blue text-thai-gold-light flex items-center justify-center text-2xl shadow">
+              <i class="fa-solid fa-gopuram"></i>
+            </div>
+            <div>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-noenphra-blue">ประเพณีและวัฒนธรรมท้องถิ่นเนินพระ</h2>
+              <p class="text-xs sm:text-sm text-slate-600">มรดกทางจิตใจและวิถีชีวิตอันดีงามที่สืบทอดจากบรรพบุรุษชาวระยอง</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="traditions-list">
+            <!-- เนื้อหาประเพณีสร้างโดย JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== หน้า 3: ภาพกิจกรรม ==================== -->
+      <section id="page-gallery" class="page-section hidden animate-fade-in">
+        <div class="bg-white/95 backdrop-blur-xs rounded-2xl p-5 sm:p-7 shadow-md border-2 border-thai-gold/70">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-thai-gold/40 pb-4 mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-noenphra-blue text-thai-gold-light flex items-center justify-center text-2xl shadow">
+                <i class="fa-solid fa-camera-retro"></i>
+              </div>
+              <div>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-noenphra-blue">ภาพกิจกรรมสืบสานวัฒนธรรม</h2>
+                <p class="text-xs sm:text-sm text-slate-600">ประมวลภาพโครงการอนุรักษ์ภูมิปัญญาและกิจกรรมของเทศบาลเมืองเนินพระ</p>
+              </div>
+            </div>
+            <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1.5 rounded-full font-medium border border-thai-gold/40 self-start sm:self-auto">
+              <i class="fa-solid fa-expand mr-1"></i> คลิกที่ภาพเพื่อขยายใหญ่
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="gallery-grid">
+            <!-- แกลเลอรีสร้างโดย JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== หน้า 4: เกี่ยวกับฉัน / เกี่ยวกับศูนย์วัฒนธรรม ==================== -->
+      <section id="page-about" class="page-section hidden animate-fade-in">
+        <div class="bg-white/95 backdrop-blur-xs rounded-2xl p-5 sm:p-8 shadow-md border-2 border-thai-gold/70">
+          <!-- แบนเนอร์หัวข้อ -->
+          <div class="bg-gradient-to-r from-noenphra-blue to-noenphra-dark rounded-2xl p-6 text-white mb-6 border-2 border-thai-gold relative overflow-hidden">
+            <div class="relative z-10 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+              <div class="w-20 h-20 rounded-full bg-white/10 border-2 border-thai-gold-light flex items-center justify-center text-4xl text-thai-gold-light shrink-0">
+                <i class="fa-solid fa-landmark-dome"></i>
+              </div>
+              <div>
+                <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">เกี่ยวกับศูนย์วัฒนธรรม</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">ศูนย์วัฒนธรรมเทศบาลเมืองเนินพระ</h2>
+                <p class="text-sm text-blue-100 mt-1">แหล่งเรียนรู้และอนุรักษ์มรดกทางศิลปวัฒนธรรม ภูมิปัญญาท้องถิ่น ตำบลเนินพระ อำเภอเมืองระยอง จังหวัดระยอง</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- เนื้อหา 2 คอลัมน์ -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-5">
+              <div class="bg-thai-cream p-5 rounded-xl border border-thai-gold/50">
+                <h3 class="font-serif text-lg font-bold text-noenphra-blue flex items-center gap-2 mb-2">
+                  <i class="fa-solid fa-scroll text-thai-gold"></i> ความเป็นมาและเจตนารมณ์
+                </h3>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  <strong>ศูนย์วัฒนธรรมเทศบาลเมืองเนินพระ</strong> จัดตั้งขึ้นด้วยความมุ่งมั่นของเทศบาลเมืองเนินพระ ร่วมกับปราชญ์ชาวบ้าน ผู้นำชุมชน และประชาชนในพื้นที่ เพื่อรวบรวม อนุรักษ์ และเผยแพร่องค์ความรู้ด้านศิลปวัฒนธรรม ประเพณีอันดีงาม รวมถึงเครื่องมือเครื่องใช้พื้นบ้านในอดีตของชาวเนินพระและจังหวัดระยอง
+                </p>
+                <p class="text-sm text-slate-700 leading-relaxed mt-3">
+                  การจัดทำ <strong>"นิทรรศการเสมือนจริง (Virtual Exhibition)"</strong> แห่งนี้ มีเป้าหมายเพื่อให้เยาวชน นักเรียน นักศึกษา และประชาชนทั่วไป สามารถเข้าถึงแหล่งเรียนรู้ทางวัฒนธรรมได้ทุกที่ทุกเวลา ก่อให้เกิดความภาคภูมิใจและร่วมกันสืบสานรากเหง้าท้องถิ่นให้คงอยู่สืบไป
+                </p>
+              </div>
+
+              <div class="bg-thai-cream p-5 rounded-xl border border-thai-gold/50">
+                <h3 class="font-serif text-lg font-bold text-noenphra-blue flex items-center gap-2 mb-3">
+                  <i class="fa-solid fa-bullseye text-thai-gold"></i> วัตถุประสงค์หลัก
+                </h3>
+                <ul class="space-y-2.5 text-sm text-slate-700">
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-thai-gold mt-1"></i>
+                    <span>รวบรวมและจัดแสดงเครื่องมือเครื่องใช้ในการประกอบอาชีพเกษตรกรรม ประมง และหัตถกรรมพื้นบ้าน</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-thai-gold mt-1"></i>
+                    <span>เป็นศูนย์กลางการถ่ายทอดภูมิปัญญาท้องถิ่นจากปราชญ์ชาวบ้านสู่คนรุ่นใหม่</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-thai-gold mt-1"></i>
+                    <span>ส่งเสริมการท่องเที่ยวเชิงวัฒนธรรมและสร้างอัตลักษณ์ที่เข้มแข็งให้กับชุมชนเทศบาลเมืองเนินพระ</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ข้อมูลติดต่อและสถานที่ตั้ง -->
+            <div class="space-y-4">
+              <div class="bg-white p-5 rounded-xl border-2 border-thai-gold/60 shadow-xs">
+                <h3 class="font-serif text-lg font-bold text-noenphra-blue border-b border-thai-gold/40 pb-2.5 mb-3">
+                  <i class="fa-solid fa-address-book text-thai-gold mr-1.5"></i> ข้อมูลการติดต่อ
+                </h3>
+                <div class="space-y-3 text-sm text-slate-700">
+                  <div class="flex items-start gap-3">
+                    <i class="fa-solid fa-location-dot text-noenphra-blue mt-1"></i>
+                    <div>
+                      <strong class="block text-slate-900">ที่ตั้งสำนักงาน:</strong>
+                      <span>เทศบาลเมืองเนินพระ เลขที่ 140 หมู่ที่ 2 ถนนสุขุมวิท ตำบลเนินพระ อำเภอเมืองระยอง จังหวัดระยอง 21000</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-phone text-noenphra-blue"></i>
+                    <div>
+                      <strong class="block text-slate-900">โทรศัพท์:</strong>
+                      <span>038-623970 ต่อ 26 (กองการศึกษาและวัฒนธรรม)</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-globe text-noenphra-blue"></i>
+                    <div>
+                      <strong class="block text-slate-900">เว็บไซต์หน่วยงาน:</strong>
+                      <span class="text-noenphra-blue underline">www.noenphra.go.th</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- แบบฟอร์มสอบถาม / ข้อเสนอแนะ -->
+              <div class="bg-gradient-to-b from-amber-50 to-white p-5 rounded-xl border border-thai-gold/60">
+                <h4 class="font-serif font-bold text-noenphra-blue text-base mb-2">ส่งข้อความถึงศูนย์วัฒนธรรม</h4>
+                <form onsubmit="handleContactSubmit(event)" class="space-y-2.5">
+                  <input type="text" required placeholder="ชื่อ-นามสกุล ของท่าน" class="w-full px-3 py-2 text-xs bg-white border border-thai-gold/60 rounded-lg focus:outline-none focus:ring-2 focus:ring-noenphra-blue" />
+                  <textarea rows="3" required placeholder="ข้อความสอบถาม หรือร่วมแบ่งปันข้อมูลภูมิปัญญา..." class="w-full px-3 py-2 text-xs bg-white border border-thai-gold/60 rounded-lg focus:outline-none focus:ring-2 focus:ring-noenphra-blue"></textarea>
+                  <button type="submit" class="w-full py-2 bg-noenphra-blue hover:bg-noenphra-dark text-white text-xs font-semibold rounded-lg border border-thai-gold transition shadow">
+                    <i class="fa-solid fa-paper-plane mr-1"></i> ส่งข้อมูลถึงเจ้าหน้าที่
+                  </button>
+                </form>
+                <div id="contact-feedback" class="hidden mt-2.5 p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs text-center">
+                  <i class="fa-solid fa-circle-check mr-1"></i> บันทึกข้อความของท่านเรียบร้อยแล้ว ขอบคุณครับ
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== ส่วนท้าย (FOOTER) ==================== -->
+  <footer class="bg-noenphra-dark text-blue-100 border-t-4 border-thai-gold mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-3 text-center sm:text-left">
+        <i class="fa-solid fa-dharmachakra text-thai-gold-light text-xl"></i>
+        <div>
+          <p class="font-serif font-semibold text-white">ศูนย์วัฒนธรรมเทศบาลเมืองเนินพระ จังหวัดระยอง</p>
+          <p class="text-blue-200/80 text-xs">อนุรักษ์ สืบสาน และต่อยอดมรดกภูมิปัญญาท้องถิ่นอย่างยั่งยืน</p>
+        </div>
+      </div>
+      <div class="text-xs text-amber-200/90">
+        © 2026 เทศบาลเมืองเนินพระ | นิทรรศการวัฒนธรรมเสมือนจริง
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL แสดงรายละเอียดวัตถุจัดแสดง ==================== -->
+  <div id="artifact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-thai-gold animate-fade-in">
+      <!-- หัว Modal -->
+      <div class="header-thai-pattern px-6 py-4 flex items-center justify-between text-white border-b-2 border-thai-gold">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-scroll text-thai-gold-light text-lg"></i>
+          <h3 id="modal-title" class="font-serif text-xl font-bold">ชื่อวัตถุจัดแสดง</h3>
+        </div>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-thai-gold hover:text-noenphra-dark flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- เนื้อหา Modal -->
+      <div class="p-6 max-h-[80vh] overflow-y-auto space-y-5 bg-thai-cream/60">
+        <!-- กรอบรูปภาพใน Modal -->
+        <div class="thai-gold-frame max-w-lg mx-auto">
+          <div class="thai-gold-frame-inner flex items-center justify-center bg-stone-900" id="modal-image-container">
+            <!-- รูปภาพวัตถุจัดแสดง -->
+          </div>
+        </div>
+
+        <!-- ป้ายหมวดหมู่และยุคสมัย -->
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+          <span id="modal-category" class="px-3 py-1 rounded-full bg-noenphra-blue text-white font-medium">หมวดหมู่</span>
+          <span id="modal-material" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-thai-gold/50 font-medium">วัสดุ</span>
+        </div>
+
+        <!-- ประวัติและรายละเอียด -->
+        <div class="bg-white p-4 sm:p-5 rounded-xl border border-thai-gold/50 space-y-3 text-sm text-slate-700 leading-relaxed">
+          <div>
+            <h4 class="font-serif font-bold text-noenphra-blue text-base mb-1">
+              <i class="fa-solid fa-book-open text-thai-gold mr-1.5"></i> ประวัติความเป็นมา
+            </h4>
+            <p id="modal-history"></p>
+          </div>
+          <div class="border-t border-slate-100 pt-3">
+            <h4 class="font-serif font-bold text-noenphra-blue text-base mb-1">
+              <i class="fa-solid fa-hands-holding text-thai-gold mr-1.5"></i> ลักษณะการใช้งานและภูมิปัญญา
+            </h4>
+            <p id="modal-usage"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ท้าย Modal -->
+      <div class="bg-slate-50 px-6 py-3 border-t border-thai-gold/40 flex justify-end">
+        <button onclick="closeModal()" class="px-5 py-2 bg-noenphra-blue hover:bg-noenphra-dark text-white text-sm font-medium rounded-xl border border-thai-gold transition">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ขยายภาพกิจกรรม (LIGHTBOX) ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-xs" onclick="closeLightbox()">
+    <div class="max-w-3xl w-full bg-white rounded-2xl overflow-hidden border-2 border-thai-gold shadow-2xl" onclick="event.stopPropagation()">
+      <div class="relative bg-stone-900 flex items-center justify-center p-2" id="lightbox-visual">
+        <!-- ภาพกิจกรรมขยายใหญ่ -->
+      </div>
+      <div class="p-4 sm:p-5 bg-white flex items-center justify-between gap-4">
+        <div>
+          <h4 id="lightbox-title" class="font-serif font-bold text-noenphra-blue text-lg"></h4>
+          <p id="lightbox-desc" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+        </div>
+        <button onclick="closeLightbox()" class="px-4 py-2 bg-noenphra-blue text-white text-xs sm:text-sm rounded-xl hover:bg-noenphra-dark shrink-0">
+          ปิดภาพขยาย
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ข้อมูลวัตถุจัดแสดงทั้งหมด 9 รายการ พร้อมรูปภาพจริงที่แนบมา
+    const artifactsData = [
+      {
+        id: 1,
+        title: "กระดองไห",
+        subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
+        image: "กระดองไห.jpg",
+        category: "เครื่องมือเกษตรกรรม",
+        material: "ไม้เนื้อแข็งดัดโค้งธรรมชาติ",
+        history: "กระดองไห เป็นส่วนประกอบสำคัญของชุดไถนาแบบโบราณของชาวนาในตำบลเนินพระและภาคตะวันออก ใช้เป็นตัวเชื่อมระหว่างคันไถกับแอกที่พาดบนคอวัวหรือควาย ช่วยกระจายแรงดึงให้สมดุลขณะไถพรวนดิน",
+        usage: "ช่างพื้นบ้านจะเลือกกิ่งไม้หรือรากไม้ที่มีความเหนียวและโค้งงอตามธรรมชาติ นำมาตกแต่งและลนไฟดัดให้โค้งรับกับสรีระของสัตว์ใช้งาน แสดงถึงความเข้าใจในหลักกลศาสตร์และภูมิปัญญาการเลือกใช้วัสดุธรรมชาติของบรรพบุรุษ"
+      },
+      {
+        id: 2,
+        title: "กระต่ายขูดมะพร้าว",
+        subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
+        image: "กระต่ายขูดมะพร้าว.jpg",
+        category: "เครื่องมือประกอบอาหารพื้นบ้าน",
+        material: "ไม้เนื้อแข็งแกะสลักและใบเหล็กฟันเลื่อย",
+        history: "กระต่ายขูดมะพร้าว เป็นเครื่องมือคู่ครัวของชาวเนินพระและชาวระยองมาตั้งแต่โบราณ เนื่องจากพื้นที่ชายฝั่งตะวันออกอุดมสมบูรณ์ไปด้วยสวนมะพร้าว จึงต้องใช้กระต่ายขูดมะพร้าวสำหรับขูดเนื้อมะพร้าวไปคั้นกะทิทำอาหารคาวหวานพื้นเมือง",
+        usage: "ผู้ใช้งานจะนั่งคร่อมบนตัวไม้ที่ทำเป็นฐานสี่เหลี่ยมมีขาตั้งมั่นคง แล้วใช้มือทั้งสองข้างจับกะลามะพร้าวผ่าซีกกดขูดเข้ากับฟันเหล็กหยักตรงส่วนหัว เนื้อมะพร้าวจะร่วงลงสู่ภาชนะที่รองรับด้านล่างอย่างรวดเร็วและสม่ำเสมอ"
+      },
+      {
+        id: 3,
+        title: "เกวียน",
+        subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
+        image: "เกวียน.jpg",
+        category: "ยานพาหนะพื้นบ้าน",
+        material: "ไม้ประดู่ ไม้เต็ง และเหล็กตีมือ",
+        history: "เกวียน คือยานพาหนะคู่ชีวิตของชาวบ้านเนินพระในอดีต ใช้สำหรับบรรทุกข้าวเปลือก ผลผลิตทางการเกษตร และเดินทางสัญจรระหว่างหมู่บ้าน ก่อนที่จะมีถนนลาดยางและรถยนต์เข้ามาแทนที่",
+        usage: "ตัวเกวียนประกอบด้วยล้อไม้ขนาดใหญ่ 2 ข้าง เพลาไม้ แม่แคร่ และประทุนไม้ไผ่สานกันแดดกันฝน ลากจูงด้วยวัวหรือควาย 1 คู่ ถือเป็นสุดยอดงานช่างไม้โบราณที่ยึดโครงสร้างด้วยลิ่มและสลักไม้ได้อย่างแข็งแรงทนทาน"
+      },
+      {
+        id: 4,
+        title: "คันไถ",
+        subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
+        image: "คันไถ.jpg",
+        category: "เครื่องมือเกษตรกรรม",
+        material: "ไม้เนื้อแข็งและผาลเหล็กตีมือ",
+        history: "คันไถโบราณ เป็นหัวใจสำคัญของการทำนาข้าวของชาวเนินพระ ใช้สำหรับพลิกหน้าดิน ตากดิน และกำจัดวัชพืชก่อนการหว่านหรือปักดำต้นกล้าในฤดูทำนา",
+        usage: "ประกอบด้วย คันไถ (ด้ามจับบังคับทิศทาง), หางยาม, หัวหมู และผาลเหล็กปลายแหลมสำหรับแหวกดิน ชาวนาต้องอาศัยความชำนาญในการกดน้ำหนักและบังคับควายให้เดินเป็นแนวตรงอย่างสม่ำเสมอ"
+      },
+      {
+        id: 5,
+        title: "คานญวน",
+        subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
+        image: "คานญวน.jpg",
+        category: "เครื่องมือหาบหาม",
+        material: "ไม้เนื้อแข็งเหลาเรียวหัวท้าย",
+        history: "คานญวน เป็นไม้คานหาบของที่ได้รับอิทธิพลทางวัฒนธรรมการค้าขายและการเดินทางในแถบภาคตะวันออก มีลักษณะเด่นคือตัวคานแบนเรียวสอบไปทางปลายทั้งสองข้าง มีความแข็งแรงทนทานและรับน้ำหนักได้มาก",
+        usage: "นิยมใช้สำหรับหาบสิ่งของที่มีน้ำหนักมาก เช่น กระจาดผลไม้ หาบน้ำ หรือสินค้าไปค้าขายในตลาด โดยวางพาดบนบ่าเพื่อให้สมดุลกับจังหวะการก้าวเดิน ช่วยผ่อนแรงกดทับได้ดีเยี่ยม"
+      },
+      {
+        id: 6,
+        title: "เครื่องโม่หิน",
+        subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
+        image: "เครื่องโม่หิน (1).jpg",
+        category: "เครื่องมือแปรรูปอาหาร",
+        material: "หินแกรนิตสกัดและด้ามจับไม้",
+        history: "เครื่องโม่หิน หรือ โม่แป้ง เป็นภูมิปัญญาในการแปรรูปเมล็ดธัญพืชของชาวบ้านในอดีต ใช้สำหรับโม่ข้าวสารแช่น้ำหรือถั่วให้ละเอียดเป็นน้ำแป้ง เพื่อนำไปทำขนมไทยพื้นบ้าน เช่น ขนมครก ขนมถ้วย และขนมจีน",
+        usage: "ประกอบด้วยหินทรงกระบอก 2 ก้อนซ้อนกัน หินก้อนบนมีช่องสำหรับหยอดข้าวสารและน้ำ พร้อมด้ามไม้สำหรับจับหมุนวน ร่องเฟืองบนหน้าหินทั้งสองจะบดเมล็ดข้าวให้ละเอียดและไหลลงสู่รางรองรับรอบฐาน"
+      },
+      {
+        id: 7,
+        title: "ธูปเกวียน",
+        subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
+        image: "ธูปเกวียน.jpg",
+        category: "ส่วนประกอบยานพาหนะ",
+        material: "ไม้เนื้อแข็งกลึงและรัดปลอกโลหะ",
+        history: "ธูปเกวียน หรือ ทูบเกวียน เป็นชิ้นส่วนไม้แกนกลางที่ยื่นออกมาจากตัวเกวียนเพื่อนำไปพาดกับแอกบนคอวัวเทียมเกวียน มักได้รับการตกแต่งเหลาอย่างประณีตและรัดปลอกเหล็กป้องกันการแตกหักบริเวณส่วนปลาย",
+        usage: "ทำหน้าที่เป็นคานลากจูงหลักที่รับน้ำหนักทั้งหมดของเกวียน ช่างฝีมือชาวระยองมักเหลาให้เรียวสวยและเจาะรูสลักไม้ไว้อย่างแม่นยำ เพื่อป้องกันไม่ให้หลุดออกจากแอกขณะเกวียนวิ่งบนทางขรุขระ"
+      },
+      {
+        id: 8,
+        title: "ไม้คาน",
+        subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
+        image: "ไม้คาน.jpg",
+        category: "เครื่องมือหาบหาม",
+        material: "ไม้ไผ่สีสุกแก่เหลาแบน",
+        history: "ไม้คาน เป็นอุปกรณ์คู่กายในการดำเนินชีวิตประจำวันของชาวบ้านในอดีต ทั้งการหาบน้ำจากบ่อ หาบกระจาดผลไม้พื้นเมืองระยอง หรือหาบขนมพื้นบ้านไปขายตามชุมชน",
+        usage: "เหลาจากไม้ไผ่แก่จัดให้มีความแบนและมีสปริงตัวเล็กน้อย ปลายทั้งสองข้างบากเป็นบ่าสำหรับคล้องเชือกสาแหรก ช่วยกระจายน้ำหนักและผ่อนแรงกดทับบนบ่าขณะเดินจังหวะสม่ำเสมอ"
+      },
+      {
+        id: 9,
+        title: "แอกคู่",
+        subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
+        image: "แอกคู่.jpg",
+        category: "เครื่องมือเกษตรกรรม",
+        material: "ไม้เนื้อแข็งและเชือกป่าน",
+        history: "แอกคู่ เป็นอุปกรณ์สำหรับเทียมวัวหรือควาย 2 ตัวให้เดินเคียงคู่กันเพื่อลากเกวียนหรือไถนา สะท้อนถึงวิถีเกษตรกรรมแบบพึ่งพาแรงงานสัตว์ในชุมชนเนินพระ",
+        usage: "วางพาดบนต้นคอของสัตว์ทั้งสองข้าง โดยมีลูกแอกและขอเกี่ยวสำหรับยึดเข้ากับธูปเกวียนหรือเชือกลาก ช่วยให้สัตว์ออกแรงลากจูงไปพร้อมกันได้อย่างมั่นคงและเป็นระเบียบ"
+      }
+    ];
+
+    // ข้อมูลประเพณีและวัฒนธรรม
+    const traditionsData = [
+      {
+        title: "ประเพณีบุญกลางบ้าน",
+        period: "ช่วงเดือน 6 (พฤษภาคม) ของทุกปี",
+        icon: "fa-hands-praying",
+        desc: "พิธีทำบุญอุทิศส่วนกุศลให้แก่บรรพบุรุษ เจ้าที่เจ้าทาง และพระแม่โพสพ เพื่อความเป็นสิริมงคลแก่ชาวบ้านในชุมชนเนินพระ ให้ฝนตกต้องตามฤดูกาล พืชผลอุดมสมบูรณ์ และสร้างความสามัคคีในหมู่บ้าน"
+      },
+      {
+        title: "ประเพณีสงกรานต์และก่อพระเจดีย์ทราย",
+        period: "วันที่ 13 - 15 เมษายน ของทุกปี",
+        icon: "fa-water",
+        desc: "ชาวเนินพระจะร่วมกันทำบุญตักบาตร สรงน้ำพระพุทธรูป รดน้ำขอพรผู้สูงอายุ และขนทรายเข้าวัดเพื่อก่อพระเจดีย์ทรายประดับธงทิวอย่างสวยงาม สะท้อนความกตัญญูกตเวทีและความผูกพันกับวัดในท้องถิ่น"
+      },
+      {
+        title: "ประเพณีตักบาตรเทโวโรหณะ",
+        period: "วันแรม 1 ค่ำ เดือน 11 (หลังวันออกพรรษา)",
+        icon: "fa-bowl-rice",
+        desc: "พุทธศาสนิกชนชาวเทศบาลเมืองเนินพระพร้อมใจกันนำข้าวต้มลูกโยนและอาหารคาวหวานมาร่วมตักบาตรพระสงฆ์ เพื่อรำลึกถึงวันที่พระพุทธเจ้าเสด็จลงจากเทวโลก เป็นภาพแห่งศรัทธาที่งดงาม"
+      },
+      {
+        title: "ประเพณีทอดกฐินสามัคคีและผ้าป่าทางน้ำ-ทางบก",
+        period: "ช่วงหลังออกพรรษา (ตุลาคม - พฤศจิกายน)",
+        icon: "fa-dharmachakra",
+        desc: "การร่วมแรงร่วมใจของชุมชน หน่วยงานภาครัฐ และภาคเอกชนในเขตเทศบาลเมืองเนินพระ จัดขบวนแห่องค์กฐินพร้อมการละเล่นพื้นบ้าน เพื่อทำนุบำรุงพระพุทธศาสนาและเสนาสนะภายในวัด"
+      }
+    ];
+
+    // ข้อมูลแกลเลอรีภาพกิจกรรม
+    const galleryData = [
+      {
+        title: "โครงการอบรมยุวทูตวัฒนธรรมเนินพระ",
+        date: "15 สิงหาคม 2568",
+        desc: "นักเรียนในเขตเทศบาลเมืองเนินพระเรียนรู้ประวัติศาสตร์ท้องถิ่นและการเป็นมัคคุเทศก์น้อยประจำศูนย์วัฒนธรรม",
+        colorFrom: "#1e4682",
+        colorTo: "#3b82f6",
+        icon: "fa-children"
+      },
+      {
+        title: "นิทรรศการสาธิตภูมิปัญญาจักสานและเครื่องมือพื้นบ้าน",
+        date: "22 กรกฎาคม 2568",
+        desc: "ปราชญ์ชาวบ้านสาธิตการทำเครื่องมือจับสัตว์น้ำและเครื่องใช้จากไม้ไผ่ให้แก่ผู้เข้าเยี่ยมชม",
+        colorFrom: "#92400e",
+        colorTo: "#d97706",
+        icon: "fa-hands-holding-circle"
+      },
+      {
+        title: "พิธีเปิดศูนย์วัฒนธรรมและนิทรรศการเสมือนจริง",
+        date: "5 มิถุนายน 2568",
+        desc: "คณะผู้บริหารเทศบาลเมืองเนินพระ ผู้นำชุมชน และประชาชนร่วมพิธีเปิดแหล่งเรียนรู้ทางวัฒนธรรม",
+        colorFrom: "#14315c",
+        colorTo: "#c59b27",
+        icon: "fa-ribbon"
+      },
+      {
+        title: "กิจกรรมสืบสานประเพณีรดน้ำขอพรผู้สูงอายุ",
+        date: "14 เมษายน 2568",
+        desc: "เทศบาลเมืองเนินพระจัดงานสืบสานประเพณีสงกรานต์และเชิดชูเกียรติผู้สูงอายุต้นแบบในชุมชน",
+        colorFrom: "#065f46",
+        colorTo: "#10b981",
+        icon: "fa-heart"
+      },
+      {
+        title: "การแสดงศิลปวัฒนธรรมพื้นบ้านระยอง",
+        date: "10 มีนาคม 2568",
+        desc: "การแสดงรำวงพื้นบ้านและการละเล่นพื้นเมืองโดยกลุ่มอนุรักษ์วัฒนธรรมเทศบาลเมืองเนินพระ",
+        colorFrom: "#7c2d12",
+        colorTo: "#ea580c",
+        icon: "fa-music"
+      },
+      {
+        title: "การศึกษาดูงานของคณะครูและนักเรียน",
+        date: "18 กุมภาพันธ์ 2568",
+        desc: "คณะนักเรียนเข้าศึกษาเรียนรู้วิถีชีวิตเกษตรกรรมโบราณ เกวียน และคันไถ ณ ศูนย์วัฒนธรรมฯ",
+        colorFrom: "#1e3a8a",
+        colorTo: "#6366f1",
+        icon: "fa-graduation-cap"
+      }
+    ];
+
+    // ==================== ฟังก์ชันแสดงผลการ์ดหน้าแรก ====================
+    function renderArtifacts(list) {
+      const grid = document.getElementById('artifacts-grid');
+      const noResults = document.getElementById('no-results');
+      grid.innerHTML = '';
+
+      if (list.length === 0) {
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'artifact-card bg-white rounded-xl shadow-md border border-slate-200/80 overflow-hidden cursor-pointer flex flex-col group';
+        card.onclick = () => openArtifactModal(item.id);
+
+        card.innerHTML = `
+          <!-- กรอบรูปภาพวัตถุจัดแสดง (แสดงกรอบลายไทยในตัวภาพอย่างสมบูรณ์) -->
+          <div class="thai-gold-frame m-2.5 mb-0">
+            <div class="thai-gold-frame-inner aspect-[4/3] relative flex items-center justify-center">
+              <img 
+                src="${item.image}" 
+                alt="${item.title}" 
+                onerror="this.onerror=null; this.src='https://placehold.co/400x300/2d1a0b/f5d061?text=${encodeURIComponent(item.title)}';"
+                class="w-full h-full object-contain bg-stone-900 group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+          </div>
+
+          <!-- ชื่อและคำอธิบายใต้ภาพ -->
+          <div class="p-4 pt-3.5 flex-1 flex flex-col justify-between bg-white">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-noenphra-blue group-hover:text-thai-gold transition">${item.title}</h3>
+              <p class="text-xs text-slate-500 mt-1">${item.subtitle}</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-amber-700 font-medium">
+              <span>${item.category}</span>
+              <span class="flex items-center gap-1 text-noenphra-blue">อ่านรายละเอียด <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ค้นหาวัตถุจัดแสดง
+    function filterArtifacts() {
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+      const filtered = artifactsData.filter(item =>
+        item.title.toLowerCase().includes(keyword) ||
+        item.category.toLowerCase().includes(keyword) ||
+        item.history.toLowerCase().includes(keyword)
+      );
+      renderArtifacts(filtered);
+    }
+
+    function resetSearch() {
+      document.getElementById('search-input').value = '';
+      renderArtifacts(artifactsData);
+    }
+
+    // ==================== ฟังก์ชันแสดงผลประเพณีและแกลเลอรี ====================
+    function renderTraditions() {
+      const container = document.getElementById('traditions-list');
+      container.innerHTML = traditionsData.map(t => `
+        <div class="bg-thai-cream rounded-xl p-5 border border-thai-gold/60 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-11 h-11 rounded-full bg-noenphra-blue text-thai-gold-light flex items-center justify-center text-lg shrink-0 border border-thai-gold">
+                <i class="fa-solid ${t.icon}"></i>
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-noenphra-blue">${t.title}</h3>
+                <span class="text-xs text-amber-800 font-medium"><i class="fa-regular fa-calendar mr-1"></i>${t.period}</span>
+              </div>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">${t.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderGallery() {
+      const container = document.getElementById('gallery-grid');
+      container.innerHTML = galleryData.map((g, idx) => `
+        <div onclick="openLightbox(${idx})" class="group bg-white rounded-xl overflow-hidden shadow-sm border border-thai-gold/60 cursor-pointer hover:shadow-lg transition">
+          <div class="aspect-[16/10] relative flex flex-col items-center justify-center text-white p-4 overflow-hidden" style="background: linear-gradient(135deg, ${g.colorFrom}, ${g.colorTo});">
+            <i class="fa-solid ${g.icon} text-4xl text-amber-200/90 mb-2 group-hover:scale-110 transition-transform"></i>
+            <span class="text-xs bg-black/30 px-2.5 py-1 rounded-full backdrop-blur-xs">${g.date}</span>
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition flex items-center justify-center">
+              <span class="opacity-0 group-hover:opacity-100 bg-white/95 text-noenphra-blue text-xs font-semibold px-3 py-1.5 rounded-full shadow transition">
+                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> ดูภาพขยาย
+              </span>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-serif font-bold text-base text-noenphra-blue line-clamp-1">${g.title}</h3>
+            <p class="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">${g.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== ระบบสลับหน้า (SPA NAVIGATION) ====================
+    function navigateTo(pageId) {
+      // ซ่อนทุกหน้า
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      // แสดงหน้าที่เลือก
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      // อัปเดตสถานะปุ่มเมนูด้านข้าง
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-noenphra-blue', 'text-white', 'shadow-md', 'border-thai-gold');
+        btn.classList.add('text-slate-700', 'hover:bg-amber-50', 'hover:text-noenphra-blue', 'border-transparent');
+        const iconBox = btn.querySelector('span');
+        if (iconBox) {
+          iconBox.classList.remove('bg-thai-gold/20', 'text-thai-gold-light');
+          iconBox.classList.add('bg-amber-100', 'text-thai-gold');
+        }
+        const subText = btn.querySelector('div > div:last-child');
+        if (subText) {
+          subText.classList.remove('opacity-80');
+          subText.classList.add('text-slate-500');
+        }
+      });
+
+      const activeBtn = document.getElementById('nav-' + pageId);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-noenphra-blue', 'text-white', 'shadow-md', 'border-thai-gold');
+        activeBtn.classList.remove('text-slate-700', 'hover:bg-amber-50', 'hover:text-noenphra-blue', 'border-transparent');
+        const iconBox = activeBtn.querySelector('span');
+        if (iconBox) {
+          iconBox.classList.add('bg-thai-gold/20', 'text-thai-gold-light');
+          iconBox.classList.remove('bg-amber-100', 'text-thai-gold');
+        }
+        const subText = activeBtn.querySelector('div > div:last-child');
+        if (subText) {
+          subText.classList.add('opacity-80');
+          subText.classList.remove('text-slate-500');
+        }
+      }
+
+      // ปิดเมนูมือถืออัตโนมัติเมื่อเลือกเมนู
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        toggleMobileSidebar();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    // ==================== ระบบ MODAL รายละเอียดวัตถุ ====================
+    function openArtifactModal(id) {
+      const item = artifactsData.find(a => a.id === id);
+      if (!item) return;
+
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-category').textContent = 'หมวดหมู่: ' + item.category;
+      document.getElementById('modal-material').textContent = 'วัสดุ: ' + item.material;
+      document.getElementById('modal-history').textContent = item.history;
+      document.getElementById('modal-usage').textContent = item.usage;
+      document.getElementById('modal-image-container').innerHTML = `
+        <img 
+          src="${item.image}" 
+          alt="${item.title}" 
+          onerror="this.onerror=null; this.src='https://placehold.co/600x450/2d1a0b/f5d061?text=${encodeURIComponent(item.title)}';"
+          class="w-full max-h-[340px] object-contain"
+        />
+      `;
+
+      const modal = document.getElementById('artifact-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('artifact-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'artifact-modal') {
+        closeModal();
+      }
+    }
+
+    // ==================== ระบบ LIGHTBOX ภาพกิจกรรม ====================
+    function openLightbox(idx) {
+      const g = galleryData[idx];
+      if (!g) return;
+      document.getElementById('lightbox-title').textContent = g.title;
+      document.getElementById('lightbox-desc').textContent = `${g.date} — ${g.desc}`;
+      document.getElementById('lightbox-visual').innerHTML = `
+        <div class="w-full aspect-[16/9] rounded-xl flex flex-col items-center justify-center text-white p-8" style="background: linear-gradient(135deg, ${g.colorFrom}, ${g.colorTo});">
+          <i class="fa-solid ${g.icon} text-6xl text-amber-200 mb-4"></i>
+          <p class="font-serif text-xl sm:text-2xl font-bold text-center">${g.title}</p>
+          <span class="mt-2 text-xs bg-black/30 px-3 py-1 rounded-full">${g.date}</span>
+        </div>
+      `;
+      const lb = document.getElementById('lightbox-modal');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox-modal');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // ฟอร์มส่งข้อความหน้าเกี่ยวกับฉัน
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      const fb = document.getElementById('contact-feedback');
+      fb.classList.remove('hidden');
+      setTimeout(() => fb.classList.add('hidden'), 4000);
+    }
+
+    // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
+    window.onload = function () {
+      renderArtifacts(artifactsData);
+      renderTraditions();
+      renderGallery();
+    };
+  </script>
+</body>
+</html>
