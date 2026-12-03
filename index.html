@@ -111,7 +111,7 @@
           <i class="fa-solid fa-bars text-xl"></i>
         </button>
 
-        <!-- โลโก้เทศบาลเมืองเนินพระ (ใช้ไฟล์รูปภาพที่แนบมา) -->
+        <!-- โลโก้เทศบาลเมืองเนินพระ -->
         <div class="shrink-0 drop-shadow-md cursor-pointer" onclick="navigateTo('home')" title="กลับสู่หน้าแรก">
           <img 
             src="images/logo.png" 
@@ -241,7 +241,7 @@
           </div>
         </div>
 
-        <!-- กริดแสดงการ์ดวัตถุจัดแสดง (3 คอลัมน์เหมือนในภาพต้นแบบ) -->
+        <!-- กริดแสดงการ์ดวัตถุจัดแสดง -->
         <div id="artifacts-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
           <!-- การ์ดจะถูกสร้างด้วย JavaScript -->
         </div>
@@ -480,9 +480,14 @@
       <div class="relative bg-stone-900 flex items-center justify-center p-2" id="lightbox-visual">
         <!-- ภาพกิจกรรมขยายใหญ่ -->
       </div>
+      <!-- แถบภาพย่อยในอัลบั้ม (Thumbnails) -->
+      <div id="lightbox-thumbnails" class="hidden bg-stone-800 px-4 py-2.5 flex items-center justify-center gap-2 overflow-x-auto border-t border-thai-gold/40"></div>
       <div class="p-4 sm:p-5 bg-white flex items-center justify-between gap-4">
         <div>
-          <h4 id="lightbox-title" class="font-serif font-bold text-noenphra-blue text-lg"></h4>
+          <div class="flex items-center gap-2">
+            <h4 id="lightbox-title" class="font-serif font-bold text-noenphra-blue text-lg"></h4>
+            <span id="lightbox-counter" class="hidden text-xs bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full font-semibold border border-thai-gold/50"></span>
+          </div>
           <p id="lightbox-desc" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
         </div>
         <button onclick="closeLightbox()" class="px-4 py-2 bg-noenphra-blue text-white text-xs sm:text-sm rounded-xl hover:bg-noenphra-dark shrink-0">
@@ -494,7 +499,7 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // ข้อมูลวัตถุจัดแสดงทั้งหมด 9 รายการ พร้อมรูปภาพจริงที่แนบมา
+    // ข้อมูลวัตถุจัดแสดงทั้งหมด 9 รายการ
     const artifactsData = [
       {
         id: 1,
@@ -616,7 +621,7 @@
       }
     ];
 
-    // ข้อมูลแกลเลอรีภาพกิจกรรม
+    // ข้อมูลแกลเลอรีภาพกิจกรรม (รายการแรกเป็นอัลบั้มพิธีแห่หลวงปู่หิน)
     const galleryData = [
       {
         title: "พิธีแห่หลวงปู่หิน",
@@ -725,7 +730,7 @@
         card.onclick = () => openArtifactModal(item.id);
 
         card.innerHTML = `
-          <!-- กรอบรูปภาพวัตถุจัดแสดง (แสดงกรอบลายไทยในตัวภาพอย่างสมบูรณ์) -->
+          <!-- กรอบรูปภาพวัตถุจัดแสดง -->
           <div class="thai-gold-frame m-2.5 mb-0">
             <div class="thai-gold-frame-inner aspect-[4/3] relative flex items-center justify-center">
               <img 
@@ -792,36 +797,61 @@
 
     function renderGallery() {
       const container = document.getElementById('gallery-grid');
-      container.innerHTML = galleryData.map((g, idx) => `
-        <div onclick="openLightbox(${idx})" class="group bg-white rounded-xl overflow-hidden shadow-sm border border-thai-gold/60 cursor-pointer hover:shadow-lg transition">
-          <div class="aspect-[16/10] relative flex flex-col items-center justify-center text-white p-4 overflow-hidden" style="background: linear-gradient(135deg, ${g.colorFrom}, ${g.colorTo});">
-            <i class="fa-solid ${g.icon} text-4xl text-amber-200/90 mb-2 group-hover:scale-110 transition-transform"></i>
-            <span class="text-xs bg-black/30 px-2.5 py-1 rounded-full backdrop-blur-xs">${g.date}</span>
-            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition flex items-center justify-center">
-              <span class="opacity-0 group-hover:opacity-100 bg-white/95 text-noenphra-blue text-xs font-semibold px-3 py-1.5 rounded-full shadow transition">
-                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> ดูภาพขยาย
+      container.innerHTML = galleryData.map((g, idx) => {
+        const hasAlbum = Array.isArray(g.images) && g.images.length > 0;
+        const coverSrc = hasAlbum ? (g.images[0].image || g.images[0].src) : '';
+        const coverMedia = hasAlbum
+          ? `
+            <div class="aspect-[16/10] relative overflow-hidden bg-stone-900">
+              <img 
+                src="${coverSrc}" 
+                alt="${g.title}" 
+                onerror="this.onerror=null; this.src='https://placehold.co/600x375/1e4682/f5d061?text=${encodeURIComponent(g.title)}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <span class="absolute top-2.5 left-2.5 text-[11px] bg-black/65 text-white px-2.5 py-1 rounded-full backdrop-blur-xs">${g.date}</span>
+              <span class="absolute top-2.5 right-2.5 text-[11px] bg-thai-gold text-noenphra-dark font-bold px-2.5 py-1 rounded-full shadow">
+                <i class="fa-regular fa-images mr-1"></i>${g.images.length} ภาพ
               </span>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 bg-white/95 text-noenphra-blue text-xs font-semibold px-3.5 py-1.5 rounded-full shadow transition">
+                  <i class="fa-solid fa-images mr-1"></i> เปิดดูอัลบั้มภาพ
+                </span>
+              </div>
+            </div>
+          `
+          : `
+            <div class="aspect-[16/10] relative flex flex-col items-center justify-center text-white p-4 overflow-hidden" style="background: linear-gradient(135deg, ${g.colorFrom}, ${g.colorTo});">
+              <i class="fa-solid ${g.icon} text-4xl text-amber-200/90 mb-2 group-hover:scale-110 transition-transform"></i>
+              <span class="text-xs bg-black/30 px-2.5 py-1 rounded-full backdrop-blur-xs">${g.date}</span>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 bg-white/95 text-noenphra-blue text-xs font-semibold px-3 py-1.5 rounded-full shadow transition">
+                  <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> ดูภาพขยาย
+                </span>
+              </div>
+            </div>
+          `;
+
+        return `
+          <div onclick="openLightbox(${idx})" class="group bg-white rounded-xl overflow-hidden shadow-sm border border-thai-gold/60 cursor-pointer hover:shadow-lg transition">
+            ${coverMedia}
+            <div class="p-4">
+              <h3 class="font-serif font-bold text-base text-noenphra-blue line-clamp-1">${g.title}</h3>
+              <p class="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">${g.desc}</p>
             </div>
           </div>
-          <div class="p-4">
-            <h3 class="font-serif font-bold text-base text-noenphra-blue line-clamp-1">${g.title}</h3>
-            <p class="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">${g.desc}</p>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     // ==================== ระบบสลับหน้า (SPA NAVIGATION) ====================
     function navigateTo(pageId) {
-      // ซ่อนทุกหน้า
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
-      // แสดงหน้าที่เลือก
       const target = document.getElementById('page-' + pageId);
       if (target) {
         target.classList.remove('hidden');
       }
 
-      // อัปเดตสถานะปุ่มเมนูด้านข้าง
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('bg-noenphra-blue', 'text-white', 'shadow-md', 'border-thai-gold');
         btn.classList.add('text-slate-700', 'hover:bg-amber-50', 'hover:text-noenphra-blue', 'border-transparent');
@@ -853,7 +883,6 @@
         }
       }
 
-      // ปิดเมนูมือถืออัตโนมัติเมื่อเลือกเมนู
       const sidebar = document.getElementById('sidebar');
       if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
         toggleMobileSidebar();
@@ -905,22 +934,92 @@
       }
     }
 
-    // ==================== ระบบ LIGHTBOX ภาพกิจกรรม ====================
-    function openLightbox(idx) {
+    // ==================== ระบบ LIGHTBOX ภาพกิจกรรมและอัลบั้ม ====================
+    let currentAlbumIdx = 0;
+    let currentPhotoIdx = 0;
+
+    function openLightbox(idx, photoIdx = 0) {
       const g = galleryData[idx];
       if (!g) return;
+      currentAlbumIdx = idx;
+      currentPhotoIdx = photoIdx;
+
+      const hasAlbum = Array.isArray(g.images) && g.images.length > 0;
+      const counterEl = document.getElementById('lightbox-counter');
+      const thumbsEl = document.getElementById('lightbox-thumbnails');
+
       document.getElementById('lightbox-title').textContent = g.title;
-      document.getElementById('lightbox-desc').textContent = `${g.date} — ${g.desc}`;
-      document.getElementById('lightbox-visual').innerHTML = `
-        <div class="w-full aspect-[16/9] rounded-xl flex flex-col items-center justify-center text-white p-8" style="background: linear-gradient(135deg, ${g.colorFrom}, ${g.colorTo});">
-          <i class="fa-solid ${g.icon} text-6xl text-amber-200 mb-4"></i>
-          <p class="font-serif text-xl sm:text-2xl font-bold text-center">${g.title}</p>
-          <span class="mt-2 text-xs bg-black/30 px-3 py-1 rounded-full">${g.date}</span>
-        </div>
-      `;
+
+      if (hasAlbum) {
+        const currentPhoto = g.images[photoIdx];
+        const photoSrc = currentPhoto.image || currentPhoto.src;
+        counterEl.textContent = `ภาพที่ ${photoIdx + 1} / ${g.images.length}`;
+        counterEl.classList.remove('hidden');
+
+        const captionText = currentPhoto.caption ? ` — ${currentPhoto.caption}` : '';
+        document.getElementById('lightbox-desc').textContent = `${g.date}${captionText}`;
+
+        document.getElementById('lightbox-visual').innerHTML = `
+          <div class="relative w-full aspect-[16/9] rounded-xl overflow-hidden bg-stone-950 flex items-center justify-center">
+            <img 
+              src="${photoSrc}" 
+              alt="${g.title} ภาพที่ ${photoIdx + 1}" 
+              onerror="this.onerror=null; this.src='https://placehold.co/800x500/1e4682/f5d061?text=${encodeURIComponent(g.title)}';"
+              class="w-full h-full object-contain"
+            />
+            <!-- ปุ่มเลื่อนภาพก่อนหน้า -->
+            <button onclick="prevAlbumPhoto(event)" aria-label="ภาพก่อนหน้า" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-thai-gold text-white hover:text-noenphra-dark border border-white/30 flex items-center justify-center transition shadow-lg">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <!-- ปุ่มเลื่อนภาพถัดไป -->
+            <button onclick="nextAlbumPhoto(event)" aria-label="ภาพถัดไป" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-thai-gold text-white hover:text-noenphra-dark border border-white/30 flex items-center justify-center transition shadow-lg">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        `;
+
+        // แสดงแถบภาพย่อยให้คลิกข้ามไปภาพที่ต้องการได้
+        thumbsEl.classList.remove('hidden');
+        thumbsEl.innerHTML = g.images.map((img, i) => {
+          const thumbSrc = img.image || img.src;
+          return `
+            <button onclick="openLightbox(${idx}, ${i})" class="shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 transition ${i === photoIdx ? 'border-thai-gold scale-105 shadow' : 'border-transparent opacity-60 hover:opacity-100'}">
+              <img src="${thumbSrc}" onerror="this.onerror=null; this.src='https://placehold.co/120x80/1e4682/f5d061?text=${i + 1}';" alt="ภาพย่อย ${i + 1}" class="w-full h-full object-cover" />
+            </button>
+          `;
+        }).join('');
+      } else {
+        counterEl.classList.add('hidden');
+        thumbsEl.classList.add('hidden');
+        document.getElementById('lightbox-desc').textContent = `${g.date} — ${g.desc}`;
+        document.getElementById('lightbox-visual').innerHTML = `
+          <div class="w-full aspect-[16/9] rounded-xl flex flex-col items-center justify-center text-white p-8" style="background: linear-gradient(135deg, ${g.colorFrom}, ${g.colorTo});">
+            <i class="fa-solid ${g.icon} text-6xl text-amber-200 mb-4"></i>
+            <p class="font-serif text-xl sm:text-2xl font-bold text-center">${g.title}</p>
+            <span class="mt-2 text-xs bg-black/30 px-3 py-1 rounded-full">${g.date}</span>
+          </div>
+        `;
+      }
+
       const lb = document.getElementById('lightbox-modal');
       lb.classList.remove('hidden');
       lb.classList.add('flex');
+    }
+
+    function prevAlbumPhoto(e) {
+      if (e) e.stopPropagation();
+      const g = galleryData[currentAlbumIdx];
+      if (!g || !g.images) return;
+      const prevIdx = (currentPhotoIdx - 1 + g.images.length) % g.images.length;
+      openLightbox(currentAlbumIdx, prevIdx);
+    }
+
+    function nextAlbumPhoto(e) {
+      if (e) e.stopPropagation();
+      const g = galleryData[currentAlbumIdx];
+      if (!g || !g.images) return;
+      const nextIdx = (currentPhotoIdx + 1) % g.images.length;
+      openLightbox(currentAlbumIdx, nextIdx);
     }
 
     function closeLightbox() {
