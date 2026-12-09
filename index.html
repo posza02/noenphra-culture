@@ -448,7 +448,7 @@
         <!-- ป้ายหมวดหมู่และยุคสมัย -->
         <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
           <span id="modal-category" class="px-3 py-1 rounded-full bg-noenphra-blue text-white font-medium">หมวดหมู่</span>
-          <span id="modal-material" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-thai-gold/50 font-medium">วัสดุ</span>
+          <span id="modal-material" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-thai-gold/50 font-medium">ผู้มอบ</span>
         </div>
 
         <!-- ประวัติและรายละเอียด -->
@@ -908,7 +908,7 @@
 
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-category').textContent = 'หมวดหมู่: ' + item.category;
-      document.getElementById('modal-material').textContent = 'วัสดุ: ' + item.material;
+      document.getElementById('modal-material').textContent = 'ผู้มอบ: ' + item.material;
       document.getElementById('modal-history').textContent = item.history;
       document.getElementById('modal-usage').textContent = item.usage;
       document.getElementById('modal-image-container').innerHTML = `
