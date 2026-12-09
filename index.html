@@ -6,7 +6,7 @@
   <title>ศูนย์วัฒนธรรมเทศบาลเมืองเนินพระ - นิทรรศการเสมือนจริง</title>
   <!-- โลโก้บนแท็บเบราว์เซอร์ (Favicon) -->
   <link rel="icon" type="image/png" href="images/logo.png" />
-  <link rel="apple-touch-icon" href="images/logo.png" /> <!--ใช้เวลาที่ผู้ใช้เปิดเว็บผ่าน iPhone หรือ iPad แล้วกด "เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen) ระบบของ Apple จะดึงรูปโล้โกไปด้วย-->
+  <link rel="apple-touch-icon" href="images/logo.png" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Sarabun & Noto Serif Thai -->
@@ -225,21 +225,34 @@
 
       <!-- ==================== หน้า 1: หน้าแรก (คลังภูมิปัญญาท้องถิ่น) ==================== -->
       <section id="page-home" class="page-section animate-fade-in">
-        <!-- แถบหัวข้อและช่องค้นหา -->
-        <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-4 sm:p-5 mb-6 shadow-sm border border-thai-gold/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-6 bg-thai-gold rounded-full"></span>
-              <h2 class="font-serif text-xl sm:text-2xl font-bold text-noenphra-blue">คลังสิ่งของเครื่องใช้และภูมิปัญญาท้องถิ่น</h2>
+        <!-- แถบหัวข้อ ช่องค้นหา และปุ่มเลือกหมวดหมู่ -->
+        <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-4 sm:p-5 mb-6 shadow-sm border border-thai-gold/60 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-6 bg-thai-gold rounded-full"></span>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-noenphra-blue">คลังสิ่งของเครื่องใช้และภูมิปัญญาท้องถิ่น</h2>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 pl-4">คลิกที่กรอบวัตถุจัดแสดงเพื่อศึกษาประวัติความเป็นมาและภูมิปัญญาการสร้างสรรค์</p>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1 pl-4">คลิกที่กรอบวัตถุจัดแสดงเพื่อศึกษาประวัติความเป็นมาและภูมิปัญญาการสร้างสรรค์</p>
+
+            <!-- ช่องค้นหา -->
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1 sm:w-60">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="search-input" oninput="filterArtifacts()" placeholder="ค้นหาชื่อสิ่งของ..." class="w-full pl-9 pr-3 py-2 text-sm bg-thai-cream border border-thai-gold/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-noenphra-blue" />
+              </div>
+            </div>
           </div>
 
-          <!-- ช่องค้นหาและตัวกรอง -->
-          <div class="flex items-center gap-2">
-            <div class="relative flex-1 sm:w-56">
-              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-              <input type="text" id="search-input" oninput="filterArtifacts()" placeholder="ค้นหาชื่อสิ่งของ..." class="w-full pl-9 pr-3 py-2 text-sm bg-thai-cream border border-thai-gold/60 rounded-xl focus:outline-none focus:ring-2 focus:ring-noenphra-blue" />
+          <!-- แถบปุ่มเลือกหมวดหมู่ (เชื่อมโยงกับฟิลด์ category) -->
+          <div class="pt-3 border-t border-thai-gold/30">
+            <div class="text-xs font-semibold text-noenphra-blue mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-layer-group text-thai-gold"></i>
+              <span>เลือกดูตามหมวดหมู่ภูมิปัญญา:</span>
+            </div>
+            <div id="category-filters" class="flex flex-wrap gap-2">
+              <!-- ปุ่มหมวดหมู่สร้างอัตโนมัติด้วย JS -->
             </div>
           </div>
         </div>
@@ -371,7 +384,7 @@
                     <i class="fa-solid fa-phone text-noenphra-blue"></i>
                     <div>
                       <strong class="block text-slate-900">โทรศัพท์:</strong>
-                      <span>038-623970 ต่อ 26 (กองการศึกษา)</span>
+                      <span>038-623970 ต่อ 26 (กองการศึกษาและวัฒนธรรม)</span>
                     </div>
                   </div>
                   <div class="flex items-center gap-3">
@@ -448,7 +461,7 @@
         <!-- ป้ายหมวดหมู่และยุคสมัย -->
         <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
           <span id="modal-category" class="px-3 py-1 rounded-full bg-noenphra-blue text-white font-medium">หมวดหมู่</span>
-          <span id="modal-material" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-thai-gold/50 font-medium">ผู้มอบ</span>
+          <span id="modal-material" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-thai-gold/50 font-medium">วัสดุ</span>
         </div>
 
         <!-- ประวัติและรายละเอียด -->
@@ -502,14 +515,14 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // ข้อมูลวัตถุจัดแสดงทั้งหมด 9 รายการ
+    // ข้อมูลวัตถุจัดแสดงทั้งหมด 9 รายการ (อัปเดตชื่อ category ให้ตรงกับหมวดหมู่หลัก)
     const artifactsData = [
       {
         id: 1,
         title: "กระดองไห",
         subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
         image: "images/กระดองไห.png",
-        category: "เครื่องมือเกษตรกรรม",
+        category: "อุปกรณ์ที่ใช้สำหรับทำนา",
         material: "ไม้เนื้อแข็งดัดโค้งธรรมชาติ",
         history: "กระดองไห เป็นส่วนประกอบสำคัญของชุดไถนาแบบโบราณของชาวนาในตำบลเนินพระและภาคตะวันออก ใช้เป็นตัวเชื่อมระหว่างคันไถกับแอกที่พาดบนคอวัวหรือควาย ช่วยกระจายแรงดึงให้สมดุลขณะไถพรวนดิน",
         usage: "ช่างพื้นบ้านจะเลือกกิ่งไม้หรือรากไม้ที่มีความเหนียวและโค้งงอตามธรรมชาติ นำมาตกแต่งและลนไฟดัดให้โค้งรับกับสรีระของสัตว์ใช้งาน แสดงถึงความเข้าใจในหลักกลศาสตร์และภูมิปัญญาการเลือกใช้วัสดุธรรมชาติของบรรพบุรุษ"
@@ -519,7 +532,7 @@
         title: "กระต่ายขูดมะพร้าว",
         subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
         image: "images/กระต่ายขูดมะพร้าว.png",
-        category: "เครื่องมือประกอบอาหารพื้นบ้าน",
+        category: "อุปกรณ์การดำรงชีวิตประจำวันสมัยโบราณ",
         material: "ไม้เนื้อแข็งแกะสลักและใบเหล็กฟันเลื่อย",
         history: "กระต่ายขูดมะพร้าว เป็นเครื่องมือคู่ครัวของชาวเนินพระและชาวระยองมาตั้งแต่โบราณ เนื่องจากพื้นที่ชายฝั่งตะวันออกอุดมสมบูรณ์ไปด้วยสวนมะพร้าว จึงต้องใช้กระต่ายขูดมะพร้าวสำหรับขูดเนื้อมะพร้าวไปคั้นกะทิทำอาหารคาวหวานพื้นเมือง",
         usage: "ผู้ใช้งานจะนั่งคร่อมบนตัวไม้ที่ทำเป็นฐานสี่เหลี่ยมมีขาตั้งมั่นคง แล้วใช้มือทั้งสองข้างจับกะลามะพร้าวผ่าซีกกดขูดเข้ากับฟันเหล็กหยักตรงส่วนหัว เนื้อมะพร้าวจะร่วงลงสู่ภาชนะที่รองรับด้านล่างอย่างรวดเร็วและสม่ำเสมอ"
@@ -529,7 +542,7 @@
         title: "เกวียน",
         subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
         image: "images/เกวียน.jpg",
-        category: "ยานพาหนะพื้นบ้าน",
+        category: "อุปกรณ์ที่ใช้สำหรับทำนา",
         material: "ไม้ประดู่ ไม้เต็ง และเหล็กตีมือ",
         history: "เกวียน คือยานพาหนะคู่ชีวิตของชาวบ้านเนินพระในอดีต ใช้สำหรับบรรทุกข้าวเปลือก ผลผลิตทางการเกษตร และเดินทางสัญจรระหว่างหมู่บ้าน ก่อนที่จะมีถนนลาดยางและรถยนต์เข้ามาแทนที่",
         usage: "ตัวเกวียนประกอบด้วยล้อไม้ขนาดใหญ่ 2 ข้าง เพลาไม้ แม่แคร่ และประทุนไม้ไผ่สานกันแดดกันฝน ลากจูงด้วยวัวหรือควาย 1 คู่ ถือเป็นสุดยอดงานช่างไม้โบราณที่ยึดโครงสร้างด้วยลิ่มและสลักไม้ได้อย่างแข็งแรงทนทาน"
@@ -539,7 +552,7 @@
         title: "คันไถ",
         subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
         image: "images/คันไถ.png",
-        category: "เครื่องมือเกษตรกรรม",
+        category: "อุปกรณ์ที่ใช้สำหรับทำนา",
         material: "ไม้เนื้อแข็งและผาลเหล็กตีมือ",
         history: "คันไถโบราณ เป็นหัวใจสำคัญของการทำนาข้าวของชาวเนินพระ ใช้สำหรับพลิกหน้าดิน ตากดิน และกำจัดวัชพืชก่อนการหว่านหรือปักดำต้นกล้าในฤดูทำนา",
         usage: "ประกอบด้วย คันไถ (ด้ามจับบังคับทิศทาง), หางยาม, หัวหมู และผาลเหล็กปลายแหลมสำหรับแหวกดิน ชาวนาต้องอาศัยความชำนาญในการกดน้ำหนักและบังคับควายให้เดินเป็นแนวตรงอย่างสม่ำเสมอ"
@@ -549,7 +562,7 @@
         title: "คานญวน",
         subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
         image: "images/คานญวน.png",
-        category: "เครื่องมือหาบหาม",
+        category: "อุปกรณ์การดำรงชีวิตประจำวันสมัยโบราณ",
         material: "ไม้เนื้อแข็งเหลาเรียวหัวท้าย",
         history: "คานญวน เป็นไม้คานหาบของที่ได้รับอิทธิพลทางวัฒนธรรมการค้าขายและการเดินทางในแถบภาคตะวันออก มีลักษณะเด่นคือตัวคานแบนเรียวสอบไปทางปลายทั้งสองข้าง มีความแข็งแรงทนทานและรับน้ำหนักได้มาก",
         usage: "นิยมใช้สำหรับหาบสิ่งของที่มีน้ำหนักมาก เช่น กระจาดผลไม้ หาบน้ำ หรือสินค้าไปค้าขายในตลาด โดยวางพาดบนบ่าเพื่อให้สมดุลกับจังหวะการก้าวเดิน ช่วยผ่อนแรงกดทับได้ดีเยี่ยม"
@@ -559,7 +572,7 @@
         title: "เครื่องโม่หิน",
         subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
         image: "images/เครื่องโม่หิน.png",
-        category: "เครื่องมือแปรรูปอาหาร",
+        category: "อุปกรณ์การดำรงชีวิตประจำวันสมัยโบราณ",
         material: "หินแกรนิตสกัดและด้ามจับไม้",
         history: "เครื่องโม่หิน หรือ โม่แป้ง เป็นภูมิปัญญาในการแปรรูปเมล็ดธัญพืชของชาวบ้านในอดีต ใช้สำหรับโม่ข้าวสารแช่น้ำหรือถั่วให้ละเอียดเป็นน้ำแป้ง เพื่อนำไปทำขนมไทยพื้นบ้าน เช่น ขนมครก ขนมถ้วย และขนมจีน",
         usage: "ประกอบด้วยหินทรงกระบอก 2 ก้อนซ้อนกัน หินก้อนบนมีช่องสำหรับหยอดข้าวสารและน้ำ พร้อมด้ามไม้สำหรับจับหมุนวน ร่องเฟืองบนหน้าหินทั้งสองจะบดเมล็ดข้าวให้ละเอียดและไหลลงสู่รางรองรับรอบฐาน"
@@ -569,7 +582,7 @@
         title: "ธูปเกวียน",
         subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
         image: "images/ธูปเกวียน.png",
-        category: "ส่วนประกอบยานพาหนะ",
+        category: "อุปกรณ์ที่ใช้สำหรับทำนา",
         material: "ไม้เนื้อแข็งกลึงและรัดปลอกโลหะ",
         history: "ธูปเกวียน หรือ ทูบเกวียน เป็นชิ้นส่วนไม้แกนกลางที่ยื่นออกมาจากตัวเกวียนเพื่อนำไปพาดกับแอกบนคอวัวเทียมเกวียน มักได้รับการตกแต่งเหลาอย่างประณีตและรัดปลอกเหล็กป้องกันการแตกหักบริเวณส่วนปลาย",
         usage: "ทำหน้าที่เป็นคานลากจูงหลักที่รับน้ำหนักทั้งหมดของเกวียน ช่างฝีมือชาวระยองมักเหลาให้เรียวสวยและเจาะรูสลักไม้ไว้อย่างแม่นยำ เพื่อป้องกันไม่ให้หลุดออกจากแอกขณะเกวียนวิ่งบนทางขรุขระ"
@@ -579,7 +592,7 @@
         title: "ไม้คาน",
         subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
         image: "images/ไม้คาน.png",
-        category: "เครื่องมือหาบหาม",
+        category: "อุปกรณ์การดำรงชีวิตประจำวันสมัยโบราณ",
         material: "ไม้ไผ่สีสุกแก่เหลาแบน",
         history: "ไม้คาน เป็นอุปกรณ์คู่กายในการดำเนินชีวิตประจำวันของชาวบ้านในอดีต ทั้งการหาบน้ำจากบ่อ หาบกระจาดผลไม้พื้นเมืองระยอง หรือหาบขนมพื้นบ้านไปขายตามชุมชน",
         usage: "เหลาจากไม้ไผ่แก่จัดให้มีความแบนและมีสปริงตัวเล็กน้อย ปลายทั้งสองข้างบากเป็นบ่าสำหรับคล้องเชือกสาแหรก ช่วยกระจายน้ำหนักและผ่อนแรงกดทับบนบ่าขณะเดินจังหวะสม่ำเสมอ"
@@ -589,7 +602,7 @@
         title: "แอกคู่",
         subtitle: "คลิกเพื่ออ่านประวัติและข้อมูลเพิ่มเติม..",
         image: "images/แอกคู่.png",
-        category: "เครื่องมือเกษตรกรรม",
+        category: "อุปกรณ์ที่ใช้สำหรับทำนา",
         material: "ไม้เนื้อแข็งและเชือกป่าน",
         history: "แอกคู่ เป็นอุปกรณ์สำหรับเทียมวัวหรือควาย 2 ตัวให้เดินเคียงคู่กันเพื่อลากเกวียนหรือไถนา สะท้อนถึงวิถีเกษตรกรรมแบบพึ่งพาแรงงานสัตว์ในชุมชนเนินพระ",
         usage: "วางพาดบนต้นคอของสัตว์ทั้งสองข้าง โดยมีลูกแอกและขอเกี่ยวสำหรับยึดเข้ากับธูปเกวียนหรือเชือกลาก ช่วยให้สัตว์ออกแรงลากจูงไปพร้อมกันได้อย่างมั่นคงและเป็นระเบียบ"
@@ -648,11 +661,11 @@
             caption: "ขบวนกลองยาวร่วมแห่จนถึงศูนย์วัฒนธรรมฯ"
           },
           {
-            image: "หลวงปู่หิน/นางรำ.jpg",
+            image: "หลวงปู่หิน/นางรำ.jpeg",
             caption: "ขบวนนางรำร่วมแห่จนถึงศูนย์วัฒนธรรมฯ"
           },
           {
-            image: "หลวงปู่หิน/รถณศูนย์.jpg",
+            image: "หลวงปู่หิน/รถณศูนย์.jpeg",
             caption: "รถแห่พระมาพร้อมที่ศูนย์วัฒนธรรมฯ"
           },
           {
@@ -715,7 +728,55 @@
       }
     ];
 
-    // ==================== ฟังก์ชันแสดงผลการ์ดหน้าแรก ====================
+    // ==================== ระบบหมวดหมู่และการแสดงผลการ์ดหน้าแรก ====================
+    const categoriesList = [
+      "ทั้งหมด",
+      "อุปกรณ์ที่ใช้สำหรับทำนา",
+      "เครื่องมือช่างพื้นบ้านในอดีต",
+      "อุปกรณ์การดำรงชีวิตประจำวันสมัยโบราณ",
+      "อุปกรณ์ประมงพื้นบ้าน",
+      "อุปกรณ์เครื่องดนตรีไทย",
+      "อื่นๆ"
+    ];
+    let selectedCategory = "ทั้งหมด";
+
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      if (!container) return;
+
+      container.innerHTML = categoriesList.map(cat => {
+        const isActive = selectedCategory === cat;
+        // นับจำนวนรายการในแต่ละหมวดหมู่
+        const count = cat === "ทั้งหมด"
+          ? artifactsData.length
+          : artifactsData.filter(item => {
+              if (cat === "อื่นๆ") return !categoriesList.slice(1, -1).includes(item.category);
+              return item.category === cat;
+            }).length;
+
+        const btnClass = isActive
+          ? "bg-noenphra-blue text-white border-thai-gold shadow-sm font-semibold"
+          : "bg-thai-cream text-slate-700 border-thai-gold/50 hover:bg-amber-100/70 hover:text-noenphra-blue";
+
+        const badgeClass = isActive
+          ? "bg-thai-gold text-noenphra-dark"
+          : "bg-amber-200/70 text-amber-900";
+
+        return `
+          <button onclick="selectCategory('${cat}')" class="px-3 py-1.5 rounded-full text-xs border transition flex items-center gap-1.5 ${btnClass}">
+            <span>${cat}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold ${badgeClass}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryFilters();
+      filterArtifacts();
+    }
+
     function renderArtifacts(list) {
       const grid = document.getElementById('artifacts-grid');
       const noResults = document.getElementById('no-results');
@@ -751,9 +812,9 @@
               <h3 class="font-serif text-lg font-bold text-noenphra-blue group-hover:text-thai-gold transition">${item.title}</h3>
               <p class="text-xs text-slate-500 mt-1">${item.subtitle}</p>
             </div>
-            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-amber-700 font-medium">
-              <span>${item.category}</span>
-              <span class="flex items-center gap-1 text-noenphra-blue">อ่านรายละเอียด <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
+            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] text-amber-700 font-medium">
+              <span class="truncate">${item.category}</span>
+              <span class="flex items-center gap-1 text-noenphra-blue shrink-0">อ่านรายละเอียด <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
             </div>
           </div>
         `;
@@ -761,19 +822,33 @@
       });
     }
 
-    // ค้นหาวัตถุจัดแสดง
+    // ค้นหาและกรองวัตถุจัดแสดงตามหมวดหมู่
     function filterArtifacts() {
       const keyword = document.getElementById('search-input').value.trim().toLowerCase();
-      const filtered = artifactsData.filter(item =>
-        item.title.toLowerCase().includes(keyword) ||
-        item.category.toLowerCase().includes(keyword) ||
-        item.history.toLowerCase().includes(keyword)
-      );
+      const filtered = artifactsData.filter(item => {
+        const matchesKeyword =
+          item.title.toLowerCase().includes(keyword) ||
+          item.category.toLowerCase().includes(keyword) ||
+          item.history.toLowerCase().includes(keyword);
+
+        let matchesCategory = true;
+        if (selectedCategory !== "ทั้งหมด") {
+          if (selectedCategory === "อื่นๆ") {
+            matchesCategory = !categoriesList.slice(1, -1).includes(item.category);
+          } else {
+            matchesCategory = item.category === selectedCategory;
+          }
+        }
+
+        return matchesKeyword && matchesCategory;
+      });
       renderArtifacts(filtered);
     }
 
     function resetSearch() {
       document.getElementById('search-input').value = '';
+      selectedCategory = "ทั้งหมด";
+      renderCategoryFilters();
       renderArtifacts(artifactsData);
     }
 
@@ -908,7 +983,7 @@
 
       document.getElementById('modal-title').textContent = item.title;
       document.getElementById('modal-category').textContent = 'หมวดหมู่: ' + item.category;
-      document.getElementById('modal-material').textContent = 'ผู้มอบ: ' + item.material;
+      document.getElementById('modal-material').textContent = 'วัสดุ: ' + item.material;
       document.getElementById('modal-history').textContent = item.history;
       document.getElementById('modal-usage').textContent = item.usage;
       document.getElementById('modal-image-container').innerHTML = `
@@ -1042,6 +1117,7 @@
 
     // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จ
     window.onload = function () {
+      renderCategoryFilters();
       renderArtifacts(artifactsData);
       renderTraditions();
       renderGallery();
